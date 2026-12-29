@@ -180,10 +180,10 @@
  html[data-resume-version=v2] .resume-sync-continuous>.row {display:contents}
  html[data-resume-version=v2] .resume-sync-continuous app-profile,html[data-resume-version=v2] .resume-sync-continuous app-contact {width:100%;max-width:100%;flex:none;padding:0}
  html[data-resume-version=v2] .resume-sync-continuous app-profile {order:10}
- html[data-resume-version=v2] .resume-sync-continuous app-skills {order:20}
- html[data-resume-version=v2] .resume-sync-continuous app-courses {order:30}
- html[data-resume-version=v2] .resume-sync-continuous app-projects-md {order:40}
- html[data-resume-version=v2] .resume-sync-continuous app-career-history {order:50}
+ html[data-resume-version=v2] .resume-sync-continuous app-skills {order:30}
+ html[data-resume-version=v2] .resume-sync-continuous app-courses {order:40}
+ html[data-resume-version=v2] .resume-sync-continuous app-projects-md {order:50}
+ html[data-resume-version=v2] .resume-sync-continuous app-career-history {order:20}
  html[data-resume-version=v2] .resume-sync-continuous app-contact {order:60}
  html[data-resume-version=v2] .resume-sync-continuous>*,html[data-resume-version=v2] .resume-sync-continuous .row>* {min-width:0}
  html[data-resume-version=v2] .resume-scroll-nav {position:sticky;top:0;z-index:100;background:#fff;padding:7px 4px;border:1px solid #ddd;border-radius:4px;box-shadow:0 2px 6px #0001;margin:0 0 8px}
@@ -201,8 +201,24 @@
  html[data-resume-version=v2] .resume-scroll-nav .nav-item {flex:1 1 45%}
  html[data-resume-version=v2] .resume-scroll-nav .nav-link {font-size:.88rem;padding:7px 4px}
 }
+@media print {
+ html[data-resume-version=v2] .resume-sync-continuous app-profile,html[data-resume-version=v2] .resume-sync-continuous app-contact {display:block;width:100%;max-width:100%;flex:none;padding:0}
+}
 @media (prefers-reduced-motion:reduce) {html[data-resume-version=v2]{scroll-behavior:auto!important}}
 `;
+  function setupV1Order() {
+    const main=document.querySelector('main');
+    if(!main)return;
+    const hero=main.querySelector(':scope > .divflex #profilecard')?.parentElement;
+    const history=main.querySelector(':scope > .article-history:not(#resume-sync-all-projects)');
+    const skills=main.querySelector('.article-skill');
+    const credentials=main.querySelector('.article-course');
+    const group=skills?.parentElement;
+    // Keep the original skill and credential cards together, but place the
+    // professional history ahead of them. Physical order also works in print.
+    if(hero&&history&&group&&group===credentials?.parentElement&&group.parentElement===hero)
+      history.after(group);
+  }
   function setupContinuousV2() {
     const root=document.querySelector('app-root > .container-fluid');
     if(!root) return;
@@ -211,15 +227,20 @@
     if(!oldTabs||!continuous) return;
     const defs=[
       ['About','app-profile','about'],
-      ['Projects','app-projects-md','projects'],
       ['Career History','app-career-history','career'],
-      ['Contact and Basic Info','app-contact','contact']
+      ['Skills','app-skills','skills'],
+      ['Credentials','app-courses','credentials'],
+      ['Projects','app-projects-md','projects'],
+      ['Contact','app-contact','contact']
     ].map(([title,selector,id])=>({title,element:continuous.querySelector(selector),id:'resume-section-'+id}));
     if(defs.some(x=>!x.element))return;
     // Use the existing Angular print components as the continuous screen view.
-    // This keeps native project/credential/career cards, without remounting
-    // Angular's tab-controlled content or changing the print layout.
+    // Preserve Angular component instances and arrange them in actual reading
+    // order for the screen, keyboard navigation, and the existing print view.
     if(root.querySelector(':scope > .resume-scroll-nav'))return;
+    const formerRow=continuous.querySelector(':scope > .row');
+    for(const def of defs)continuous.append(def.element);
+    if(formerRow&&!formerRow.children.length)formerRow.hidden=true;
     continuous.classList.add('resume-sync-continuous');
     oldTabs.classList.add('resume-sync-tab-shell');
     oldTabs.setAttribute('aria-hidden','true');
@@ -316,7 +337,7 @@
       for(const x of original(document,'app-projects .col-4 > ol'))stamp(x,projects.map((r,i)=>'<li><a class="nav-link" href="#resume-project-'+(projects.length-i)+'">'+esc(r.title)+'</a></li>').join(''));
       for(const x of original(document,'app-contact .card-body'))stamp(x,'<dl class="row"><dt class="col-5">Location</dt><dd class="col-7">'+esc(p.location)+'</dd><dt class="col-5">LinkedIn</dt><dd class="col-7">'+link(p.linkedinUrl,'LinkedIn profile')+'</dd>'+(p.contactEmail?'<dt class="col-5">Email</dt><dd class="col-7">'+esc(p.contactEmail)+'</dd>':'')+'<dt class="col-5">Languages</dt><dd class="col-7">'+esc(p.languages.map(x=>x.name+' — '+x.proficiency).join('; '))+'</dd><dt class="col-5">Updated</dt><dd class="col-7">'+esc(date)+'</dd></dl>');
     }
-    if(v2) setupContinuousV2();
+    if(v2) setupContinuousV2();else setupV1Order();
     document.documentElement.dataset.resumeSync='ready';
     document.documentElement.dataset.resumeProjects=String(projects.length);
     document.documentElement.dataset.resumeExperience=String(p.experience.length);
