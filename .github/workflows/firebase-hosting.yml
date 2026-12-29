@@ -1,0 +1,48 @@
+name: Deploy résumé V1 to Firebase Hosting
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'workspace/resume-sync.js'
+      - 'scripts/deploy-legacy-overlay.py'
+      - '.github/workflows/firebase-hosting.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting-v1-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'delrotf/tanny-del-rosario-resume' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check adapter and deployment script
+        run: |
+          node --check workspace/resume-sync.js
+          python3 -m py_compile scripts/deploy-legacy-overlay.py
+          python3 scripts/deploy-legacy-overlay.py --check-only
+      - id: auth
+        name: Authenticate using keyless workload identity
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          project_id: 'tanny-del-rosario-resume'
+          workload_identity_provider: 'projects/69897593897/locations/global/workloadIdentityPools/resume-v1-github-deploy/providers/github-master'
+          service_account: 'resume-v1-hosting-deploy@tanny-del-rosario-resume.iam.gserviceaccount.com'
+          token_format: access_token
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Publish only tanny-del-rosario-resume
+        env:
+          GOOGLE_OAUTH_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 scripts/deploy-legacy-overlay.py --apply --ci
