@@ -179,19 +179,19 @@
  html[data-resume-version=v1] .resume-sync-credential-list>li {padding:10px 0;line-height:1.5;border-bottom:1px solid #c8c6a0}
  html[data-resume-version=v1] .resume-sync-credential-list>li:last-child {border-bottom:0}
 
- html[data-resume-version=v1] #profilecard {grid-column:1/-1;display:grid;grid-template-columns:minmax(180px,280px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px 26px;width:100%;max-width:none;margin:0;padding:24px;border-radius:16px;background:#b7bf84;align-items:center;transform:none}
+ html[data-resume-version=v1] #profilecard {grid-column:1/-1;display:grid;grid-template-columns:minmax(250px,30%) minmax(0,1fr);grid-template-rows:auto 1fr;gap:5px 24px;width:100%;max-width:none;margin:0;padding:0;border-radius:16px;background:#b7bf84;align-items:stretch;overflow:hidden;transform:none}
  html[data-resume-version=v1] #profilecard figure {display:contents}
- html[data-resume-version=v1] #profilepic {grid-column:1;grid-row:1/3;width:100%;max-width:280px;height:auto;align-self:center;border-radius:12px;margin:0}
- html[data-resume-version=v1] #profilecard figcaption {grid-column:2;grid-row:1;min-width:0;align-self:end}
+ html[data-resume-version=v1] #profilepic {grid-column:1;grid-row:1/3;display:block;width:100%;max-width:none;height:100%;min-height:0;align-self:stretch;object-fit:cover;object-position:center;border-radius:0;margin:0;padding:0}
+ html[data-resume-version=v1] #profilecard figcaption {grid-column:2;grid-row:1;min-width:0;align-self:end;padding:14px 20px 0 0}
  html[data-resume-version=v1] #profilecard h1 {font-size:clamp(1.65rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.035em;background:none;text-align:left;margin:0;color:#303c29}
  html[data-resume-version=v1] #profilecard h1::first-letter {font-size:inherit}
  html[data-resume-version=v1] #profilecard figcaption p {text-align:left;margin:6px 0 0}
  html[data-resume-version=v1] #profilecard figcaption a {color:#303c29;text-decoration:underline}
- html[data-resume-version=v1] #profilecard>article {grid-column:2;grid-row:2;min-width:0;align-self:start}
- html[data-resume-version=v1] #profilecard .list-styleless {text-align:left;margin:0 0 18px;line-height:1.5;padding:0}
- html[data-resume-version=v1] #profilecard .list-styleless li:first-child {font-size:1.28rem;font-weight:700;margin-bottom:5px}
- html[data-resume-version=v1] #profilecard .article-certification {justify-content:flex-start;gap:16px;flex-wrap:wrap}
- html[data-resume-version=v1] #profilecard .badge {max-width:74px;max-height:74px}
+ html[data-resume-version=v1] #profilecard>article {grid-column:2;grid-row:2;min-width:0;align-self:start;padding:0 20px 14px 0}
+ html[data-resume-version=v1] #profilecard .list-styleless {text-align:left;margin:0 0 8px;line-height:1.35;padding:0}
+ html[data-resume-version=v1] #profilecard .list-styleless li:first-child {font-size:1.2rem;font-weight:700;margin-bottom:3px}
+ html[data-resume-version=v1] #profilecard .article-certification {justify-content:flex-start;gap:10px;flex-wrap:wrap}
+ html[data-resume-version=v1] #profilecard .badge {max-width:50px;max-height:50px;width:auto;height:auto;flex:0 0 auto;object-fit:contain;margin:0;padding:0}
  html[data-resume-version=v1] #profilecard .badge:hover {transform:scale(1.08)}
  html[data-resume-version=v1] main>.divflex>.article-profile {grid-column:1/-1}
  html[data-resume-version=v1] .article-profile,html[data-resume-version=v1] .article-skill,html[data-resume-version=v1] .article-course {width:100%;max-width:none;min-width:0;flex:none;margin:0;padding:0;background:#f3f1d6;border-radius:14px;overflow:hidden;box-shadow:0 4px 12px #0002}
@@ -222,11 +222,11 @@
  html[data-resume-version=v1] main,html[data-resume-version=v1] header,html[data-resume-version=v1] footer {width:calc(100% - 24px)}
  html[data-resume-version=v1] main>.divflex {grid-template-columns:minmax(0,1fr);gap:16px}
  html[data-resume-version=v1] .resume-sync-credential-sections {grid-template-columns:minmax(0,1fr);gap:16px}
- html[data-resume-version=v1] #profilecard {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;padding:18px;gap:10px;text-align:center}
- html[data-resume-version=v1] #profilepic {grid-column:1;grid-row:1;width:min(100%,220px);justify-self:center}
- html[data-resume-version=v1] #profilecard figcaption {grid-column:1;grid-row:2}
+ html[data-resume-version=v1] #profilecard {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;padding:0;gap:8px;text-align:center}
+ html[data-resume-version=v1] #profilepic {grid-column:1;grid-row:1;width:100%;height:auto;max-width:none;justify-self:stretch;align-self:start;object-fit:contain}
+ html[data-resume-version=v1] #profilecard figcaption {grid-column:1;grid-row:2;padding:6px 14px 0}
  html[data-resume-version=v1] #profilecard h1,html[data-resume-version=v1] #profilecard figcaption p {text-align:center}
- html[data-resume-version=v1] #profilecard>article {grid-column:1;grid-row:3}
+ html[data-resume-version=v1] #profilecard>article {grid-column:1;grid-row:3;padding:0 14px 14px}
  html[data-resume-version=v1] #profilecard .list-styleless {text-align:center}
  html[data-resume-version=v1] #profilecard .article-certification {justify-content:center;gap:12px}
  html[data-resume-version=v1] #resume-sync-all-projects .list-project {grid-template-columns:minmax(0,1fr)}
